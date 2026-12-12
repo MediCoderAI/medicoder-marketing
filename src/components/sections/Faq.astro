@@ -14,11 +14,13 @@ const { items, title = "Your questions.", soft = "Answered." } = Astro.props;
   <div class="container grid">
     <div class="left">
       <p class="eyebrow">FAQ</p>
-      <h2 class="h2">{title} <span class="muted">{soft}</span></h2>
-      <p class="contact">
-        Didn't find your answer? Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or
-        <a href={BOOK_URL} target="_blank" rel="noopener noreferrer">book a call</a>.
-      </p>
+      <h2 class="h2">{title} {soft && <span class="muted">{soft}</span>}</h2>
+      <slot>
+        <p class="contact">
+          Didn't find your answer? Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or
+          <a href={BOOK_URL} target="_blank" rel="noopener noreferrer">book a call</a>.
+        </p>
+      </slot>
     </div>
 
     <div class="list">

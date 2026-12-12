@@ -1,5 +1,4 @@
 ---
-import ReadAlong from "../motion/ReadAlong.astro";
 import { quote } from "../../lib/content";
 ---
 
@@ -9,7 +8,7 @@ import { quote } from "../../lib/content";
       <path d="M0 32V19.2C0 8.6 5.6 2.2 16.8 0l1.6 3.6C12.2 5.4 9.2 9 8.8 14.4H16V32H0zm22 0V19.2C22 8.6 27.6 2.2 38.8 0l1.2 3.6C34 5.4 31 9 30.6 14.4H38V32H22z" />
     </svg>
     <figure>
-      <ReadAlong as="blockquote" text={quote.text} size="lg" />
+      <blockquote class="display">{quote.text}</blockquote>
       <figcaption>
         <span class="name">{quote.cite}</span>
         <span class="role">{quote.role}</span>
@@ -22,7 +21,7 @@ import { quote } from "../../lib/content";
   .quote {
     background: var(--green);
     color: var(--on-green);
-    padding-block: var(--section-pad);
+    padding-block: clamp(56px, 7vw, 96px);
     border-radius: var(--radius-lg);
     margin-inline: clamp(8px, 1.6vw, 24px);
   }
@@ -30,7 +29,7 @@ import { quote } from "../../lib/content";
   .inner {
     display: flex;
     flex-direction: column;
-    gap: 36px;
+    gap: 24px;
   }
 
   .mark {
@@ -41,8 +40,12 @@ import { quote } from "../../lib/content";
     margin: 0;
   }
 
-  figure :global(blockquote) {
-    max-width: 24ch;
+  blockquote {
+    max-width: 36ch;
+    font-size: clamp(30px, 4vw, 52px);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    color: var(--on-green);
   }
 
   figcaption {

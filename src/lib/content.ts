@@ -66,42 +66,26 @@ export const encryptionScenes: ReaderScene[] = [
 
 export const features = [
   {
-    title: "HCC capture & RAF scoring",
-    desc: "Surface missed HCCs and calculate RAF scores under the V28 model. See the dollar impact per member, per encounter.",
-    motif: "raf",
-  },
-  {
-    title: "Documentation specificity",
-    desc: "Identify where documentation lacks the specificity needed to support higher-value HCCs.",
+    title: "Documentation gaps",
+    desc: "Find diagnoses that need more detail and see what to clarify with the clinician.",
     motif: "spec",
   },
   {
-    title: "Recapture tracking",
-    desc: "Track which HCCs from prior years need recapture and flag gaps before they cost you revenue.",
+    title: "Conditions to revisit",
+    desc: "Compare prior-year HCCs with this year’s records to see which conditions still need review.",
     motif: "recap",
   },
   {
-    title: "Batch processing",
-    desc: "Upload hundreds of notes at once. Process an entire panel in minutes, not days.",
-    motif: "batch",
-  },
-  {
-    title: "FFS code generation",
-    desc: "Also generates ICD-10-CM, CPT and HCPCS codes for fee-for-service billing workflows.",
-    motif: "ffs",
-  },
-  {
-    title: "Encryption & HIPAA",
-    desc: "Every note is encrypted in transit and at rest. HIPAA compliant, with a BAA available.",
-    motif: "secure",
+    title: "Risk score impact",
+    desc: "See how each HCC contributes to a member’s risk adjustment factor (RAF) score.",
+    motif: "raf",
   },
 ] as const;
 
 export const stats = [
-  { value: "15–30%", label: "of legitimate RAF value left on the table at most practices" },
-  { value: "<3 min", label: "from clinical note to revenue impact" },
   { value: "0", label: "EHR integrations required" },
-  { value: "V28", label: "CMS-HCC model-native from day one" },
+  { value: "<3 min", label: "Time to analyze one note" },
+  { value: "V28", label: "CMS-HCC scoring model" },
 ];
 
 export const steps = [
@@ -161,13 +145,17 @@ export const tiers = [
 ];
 
 export const faqs = {
+  uploads: {
+    q: "What can I upload?",
+    a: "Upload a single note or a batch of notes from any EHR. MediCoder.AI accepts PDFs, plain text and dictation exports.",
+  },
+  medicare: {
+    q: "Which Medicare plans do you support?",
+    a: "For Medicare Advantage, MediCoder.AI supports HCC risk adjustment. For traditional Medicare, it suggests ICD-10-CM, CPT and HCPCS codes for fee-for-service billing under the Medicare Physician Fee Schedule (PFS).",
+  },
   noIntegration: {
     q: "Do I need an EHR integration?",
     a: "No. Upload notes from any EHR, in any format — PDFs, text or dictation exports, as a single note or a batch.",
-  },
-  model: {
-    q: "Which risk adjustment model do you use?",
-    a: "CMS-HCC V28, model-native from day one. V28 shifted weights and dropped conditions, and MediCoder.AI scores every note against it.",
   },
   hipaa: {
     q: "Is it HIPAA compliant?",
@@ -176,10 +164,6 @@ export const faqs = {
   encryption: {
     q: "How is my data protected?",
     a: "Every note is encrypted in transit — from your browser to MediCoder — and at rest wherever it's stored. You also choose exactly which notes to upload; nothing connects to your EHR.",
-  },
-  speed: {
-    q: "How fast are results?",
-    a: "Seconds, not weeks. A note goes from upload to HCC gaps, RAF score and dollar impact in under three minutes.",
   },
   audit: {
     q: "What's included in the free audit?",
@@ -200,7 +184,7 @@ export const faqs = {
 };
 
 export const quote = {
-  text: "MediCoder.AI surfaced [[HCC gaps we didn't even know we were missing.|q1]] The RAF impact reporting paid for itself in the first month.",
+  text: "MediCoder.AI surfaced HCC gaps we didn't even know we were missing. The RAF impact reporting paid for itself in the first month.",
   cite: "Arnold Almirez",
   role: "Outpatient Coding Manager",
 };
