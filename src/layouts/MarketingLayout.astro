@@ -39,8 +39,9 @@ const {
           if (!location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
             const root = document.documentElement;
             root.classList.add("intro-playing");
-            // Leave the page usable even if the animation module fails to load.
-            setTimeout(() => root.classList.remove("intro-playing"), 4500);
+            // Only guard module startup. A running intro owns its own completion.
+            const fallback = setTimeout(() => root.classList.remove("intro-playing"), 4500);
+            document.addEventListener("intro:ready", () => clearTimeout(fallback), { once: true });
           }
         </script>
       )

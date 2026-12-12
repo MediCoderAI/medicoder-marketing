@@ -25,6 +25,7 @@ export function setupClinicalIntro(hero: HTMLElement) {
   const root = document.documentElement;
   const paper = hero.querySelector<HTMLElement>(".paper")!;
   const sample = hero.querySelector<HTMLElement>(".sample")!;
+  const replay = sample.querySelector<HTMLButtonElement>(".replay")!;
   const chars = Array.from(paper.querySelectorAll<HTMLElement>(".c"));
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   let frame: number;
@@ -55,7 +56,7 @@ export function setupClinicalIntro(hero: HTMLElement) {
         if (phrase && !phrase.contains(chars[settled] ?? null)) phrase.classList.add("hit");
       }
 
-      // Only a few characters change at once. Pale text ahead stays legible.
+      // Only the moving edge is visible until each character settles.
       for (let i = head; i < Math.min(head + 4, chars.length); i++) {
         const glyphs = /[il.]/.test(chars[i].textContent ?? "") ? "1:/" : "0123456789ACDEGHNRT";
         chars[i].dataset.glyph = glyphs[(i * 7 + Math.floor(elapsed / 42)) % glyphs.length];
@@ -72,21 +73,38 @@ export function setupClinicalIntro(hero: HTMLElement) {
     listeners.abort();
     stop();
     root.classList.remove("intro-playing");
+    replay.disabled = false;
   }
 
-  hero.querySelector(".replay")!.addEventListener("click", () => read(stop));
+  replay.addEventListener("click", () => read(stop));
   motion.addEventListener("change", skip);
-  if (!root.classList.contains("intro-playing")) return;
+  if (!root.classList.contains("intro-playing")) return skip();
 
   hero.querySelector(".intro")!.addEventListener("click", skip, { signal });
-  window.addEventListener("scroll", skip, { signal, passive: true });
+  // A scroll event can also come from browser restoration or a layout shift.
+  window.addEventListener("wheel", (event) => {
+    if (!event.ctrlKey && event.deltaY !== 0) skip();
+  }, { signal, passive: true });
+  let touchStart: number | undefined;
+  window.addEventListener("touchstart", (event) => {
+    touchStart = event.touches.length === 1 ? event.touches[0].clientY : undefined;
+  }, { signal, passive: true });
+  window.addEventListener("touchmove", (event) => {
+    if (touchStart !== undefined && event.touches.length === 1 &&
+        Math.abs(event.touches[0].clientY - touchStart) > 8) skip();
+  }, { signal, passive: true });
   window.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" || event.key === "Tab") skip();
+    if (["Escape", "Tab", "ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "].includes(event.key)) skip();
   }, { signal });
 
-  read(() => {
+  read(async () => {
     listeners.abort();
     stop();
-    if (root.classList.contains("intro-playing")) revealHero(hero, paper);
+    revealHero(hero, paper);
+    // Wait for both the zoom and the result fade, including cancelled animations.
+    const handoff = sample.getAnimations({ subtree: true });
+    await Promise.allSettled(handoff.map((animation) => animation.finished));
+    replay.disabled = false;
   });
+  document.dispatchEvent(new Event("intro:ready"));
 }
