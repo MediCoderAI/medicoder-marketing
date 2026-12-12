@@ -26,7 +26,6 @@ const columns = [
     <div class="top">
       <div class="about">
         <a href="/" class="brand"><span class="brand-mark" aria-hidden="true"></span>MediCoder.AI</a>
-        <p>Risk adjustment intelligence for primary care. Any note, any format, any EHR.</p>
       </div>
       {
         columns.map((col) => (
@@ -73,12 +72,6 @@ const columns = [
     color: var(--ink);
   }
 
-  .about p {
-    margin: 12px 0 0;
-    max-width: 320px;
-    color: var(--ink-3);
-  }
-
   .col-title {
     margin: 0 0 14px;
     font-weight: 500;
@@ -116,7 +109,8 @@ const columns = [
 
   @media (max-width: 720px) {
     .top {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr auto;
+      gap: 32px 16px;
     }
 
     .about {

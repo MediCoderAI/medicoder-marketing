@@ -1,29 +1,68 @@
 ---
 import MarketingLayout from "../layouts/MarketingLayout.astro";
-import ScrollReader from "../components/motion/ScrollReader.astro";
 import Hero from "../components/sections/Hero.astro";
-import Statement from "../components/sections/Statement.astro";
 import Features from "../components/sections/Features.astro";
 import Numbers from "../components/sections/Numbers.astro";
 import Quote from "../components/sections/Quote.astro";
-import Pricing from "../components/sections/Pricing.astro";
 import Faq from "../components/sections/Faq.astro";
-import CtaBand from "../components/sections/CtaBand.astro";
-import { workflowScenes, faqs } from "../lib/content";
+import { faqs } from "../lib/content";
+import { BOOK_URL } from "../lib/site";
 ---
 
 <MarketingLayout intro>
   <Hero />
-  <ScrollReader id="read" label="How MediCoder reads a clinical note" scenes={workflowScenes} doneStatus="Coded · 2 HCCs" />
-  <Statement
-    eyebrow="Our approach"
-    text="Risk adjustment shouldn't wait on months of EHR integration. Upload notes from any EHR, in any format, and see the revenue your documentation has [[already earned|a]] — in seconds, not weeks."
-    link={{ label: "See how it works", href: "/how-it-works/" }}
-  />
-  <Features />
   <Numbers />
+  <Features />
   <Quote />
-  <Pricing />
-  <Faq items={[faqs.noIntegration, faqs.model, faqs.hipaa, faqs.speed, faqs.audit, faqs.ffs, faqs.pfs]} />
-  <CtaBand />
+  <Faq title="Before your first audit." soft="" items={[faqs.uploads, faqs.medicare, faqs.encryption, faqs.baa]}>
+    <a class="link-arrow" href="/security/">Review security practices</a>
+  </Faq>
+
+  <section id="pricing" class="container">
+    <div class="audit">
+      <div>
+        <h2 class="h2">Try it on <em>25 charts.</em></h2>
+        <p class="lede">Your free audit includes an HCC gap analysis and a RAF score report. No credit card required.</p>
+      </div>
+      <div class="actions">
+        <a href={BOOK_URL} target="_blank" rel="noopener noreferrer" class="btn btn-primary">Book a free audit</a>
+        <a href="/pricing/" class="link-arrow">Compare plans</a>
+      </div>
+    </div>
+  </section>
 </MarketingLayout>
+
+<style>
+  .audit {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 32px;
+    padding-block: clamp(56px, 8vw, 104px);
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .audit em {
+    color: var(--green);
+  }
+
+  .audit .lede {
+    margin-top: 18px;
+    max-width: 44ch;
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 900px) {
+    .audit {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

@@ -50,6 +50,12 @@ const isCurrent = (href: string) => href !== "/#faq" && path.startsWith(href.rep
   };
   hamburger?.addEventListener("click", () => setOpen(!header?.classList.contains("open")));
   mobileMenu?.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
+  header?.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && header.classList.contains("open")) {
+      setOpen(false);
+      hamburger?.focus();
+    }
+  });
 </script>
 
 <style>
@@ -160,6 +166,7 @@ const isCurrent = (href: string) => href !== "/#faq" && path.startsWith(href.rep
 
     .mobile-menu {
       display: grid;
+      visibility: hidden;
       gap: 4px;
       max-height: 0;
       overflow: hidden;
@@ -168,6 +175,7 @@ const isCurrent = (href: string) => href !== "/#faq" && path.startsWith(href.rep
     }
 
     .open .mobile-menu {
+      visibility: visible;
       max-height: 420px;
       padding: 8px var(--gutter) 24px;
     }

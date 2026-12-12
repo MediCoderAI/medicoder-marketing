@@ -1,73 +1,42 @@
 ---
-import Reveal from "../motion/Reveal.svelte";
 import { features } from "../../lib/content";
 ---
 
 <section class="features section" id="features">
   <div class="container">
     <div class="head">
-      <p class="eyebrow">What we do</p>
-      <h2 class="h2">From clinical notes <span class="muted">to captured revenue.</span></h2>
-      <p class="lede">Risk adjustment intelligence and FFS coding under one roof — purpose-built for primary care.</p>
+      <p class="eyebrow">Inside the report</p>
+      <h2 class="h2">Where to focus your review.</h2>
     </div>
 
     <div class="grid">
-      {
-        features.map((f, i) => (
-          <Reveal client:visible delay={(i % 3) * 80} distance={24}>
-            <article class="card feature">
-              <div class="motif" aria-hidden="true">
-                {f.motif === "raf" && (
-                  <div class="m-stack">
-                    <span class="m-label">RAF score</span>
-                    <span class="m-big">1.847</span>
-                    <span class="tag green">HCC 37 · +0.166</span>
-                  </div>
-                )}
-                {f.motif === "spec" && (
-                  <div class="m-row">
-                    <span class="m-code old">E11.9</span>
-                    <span class="m-arrow">→</span>
-                    <span class="m-code">E11.42</span>
-                  </div>
-                )}
-                {f.motif === "recap" && (
-                  <div class="m-list">
-                    <span><b class="mono">I50.22</b><em>2025 · captured</em></span>
-                    <span class="due"><b class="mono">I50.22</b><em>2026 · recapture due</em></span>
-                  </div>
-                )}
-                {f.motif === "batch" && (
-                  <div class="m-stack wide">
-                    <span class="m-label">248 notes</span>
-                    <span class="m-bar"><i></i></span>
-                    <span class="m-label small">Processing panel · 72%</span>
-                  </div>
-                )}
-                {f.motif === "ffs" && (
-                  <div class="m-tags">
-                    <span class="tag">ICD-10-CM</span>
-                    <span class="tag">CPT</span>
-                    <span class="tag">HCPCS</span>
-                    <span class="m-code sm">99214</span>
-                  </div>
-                )}
-                {f.motif === "secure" && (
-                  <div class="m-stack">
-                    <span class="m-cipher">9f3a c21e 7b04 d8e6</span>
-                    <div class="m-tags">
-                      <span class="tag green">In transit</span>
-                      <span class="tag green">At rest</span>
-                    </div>
-                  </div>
-                )}
+      {features.map((f) => (
+        <article class="card feature">
+          <div class="motif" aria-hidden="true">
+            {f.motif === "spec" && (
+              <div class="example">
+                <span>Chronic kidney disease</span>
+                <em>Stage unspecified</em>
               </div>
-              <h3 class="h3">{f.title}</h3>
-              <p>{f.desc}</p>
-            </article>
-          </Reveal>
-        ))
-      }
+            )}
+            {f.motif === "recap" && (
+              <div class="history">
+                <span><b class="mono">I50.22</b> Prior year · Coded</span>
+                <span><b class="mono">I50.22</b> This year · Review</span>
+              </div>
+            )}
+            {f.motif === "raf" && (
+              <>
+                <span class="label">RAF score</span>
+                <span class="score">1.847</span>
+                <span class="tag green">HCC 37 · +0.166</span>
+              </>
+            )}
+          </div>
+          <h3 class="h3">{f.title}</h3>
+          <p>{f.desc}</p>
+        </article>
+      ))}
     </div>
   </div>
 </section>
@@ -79,25 +48,8 @@ import { features } from "../../lib/content";
     gap: 16px;
   }
 
-  .grid > :global(astro-island) {
-    display: flex;
-  }
-
-  .grid :global(.reveal) {
-    flex: 1;
-    display: flex;
-  }
-
   .feature {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
     padding: 12px 12px 28px;
-    transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
-  }
-
-  .feature:hover {
-    transform: translateY(-3px);
   }
 
   .feature .h3 {
@@ -108,152 +60,98 @@ import { features } from "../../lib/content";
     margin: 0 16px;
     font-size: 15px;
     line-height: 1.55;
-    color: var(--ink-2);
   }
 
   .motif {
-    height: 168px;
+    min-height: 168px;
     border-radius: calc(var(--radius-lg) - 8px);
     background: var(--bg);
-    display: grid;
-    place-items: center;
-    padding: 20px;
-  }
-
-  .m-stack {
     display: flex;
     flex-direction: column;
+    justify-content: center;
     align-items: center;
     gap: 8px;
+    padding: 16px;
   }
 
-  .m-stack.wide {
-    width: 80%;
-    align-items: stretch;
-  }
-
-  .m-label {
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--ink-3);
-  }
-
-  .m-label.small {
-    font-size: 11px;
-  }
-
-  .m-big {
-    font-family: var(--font-display);
-    font-size: 52px;
-    line-height: 1;
-    letter-spacing: -0.03em;
+  .example {
+    text-align: center;
+    font: 400 clamp(22px, 2.1vw, 28px)/1.2 var(--font-display);
+    letter-spacing: -0.025em;
     color: var(--ink);
   }
 
-  .m-row {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
-
-  .m-code {
-    font-family: var(--font-mono);
-    font-weight: 500;
-    font-size: 24px;
+  .example em {
+    display: block;
     color: var(--green);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
   }
 
-  .m-code.old {
-    color: var(--unread);
-    text-decoration: line-through;
-    text-decoration-thickness: 1.5px;
-  }
-
-  .m-code.sm {
-    font-size: 15px;
-    color: var(--ink);
-  }
-
-  .m-arrow {
-    color: var(--ink-3);
-  }
-
-  .m-list {
+  .history {
     display: grid;
     gap: 8px;
-    width: 88%;
+    width: min(100%, 260px);
   }
 
-  .m-list span {
+  .history span {
     display: flex;
+    gap: 8px;
     justify-content: space-between;
     align-items: center;
-    padding: 10px 14px;
+    padding: 10px 12px;
     border-radius: var(--radius-sm);
     background: var(--surface);
     border: 1px solid var(--line);
     font-size: 13px;
   }
 
-  .m-list b {
-    font-size: 14px;
-    color: var(--ink);
-  }
-
-  .m-list em {
-    font-style: normal;
-    color: var(--ink-3);
-  }
-
-  .m-list .due {
+  .history span:last-child {
     border-color: var(--green);
-  }
-
-  .m-list .due em {
     color: var(--green);
     font-weight: 500;
   }
 
-  .m-bar {
-    height: 6px;
-    border-radius: 6px;
-    background: var(--line);
-    overflow: hidden;
-  }
-
-  .m-bar i {
-    display: block;
-    width: 72%;
-    height: 100%;
-    border-radius: inherit;
-    background: var(--green);
-  }
-
-  .m-tags {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 8px;
-    max-width: 220px;
-  }
-
-  .m-cipher {
-    font-family: var(--font-mono);
-    font-size: 17px;
-    letter-spacing: 0.04em;
-    color: var(--green);
-  }
-
-  @media (max-width: 960px) {
-    .grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+  @media (min-width: 861px) and (max-width: 1000px) {
+    .history span {
+      padding-inline: 8px;
+      font-size: 12px;
     }
   }
 
-  @media (max-width: 620px) {
-    .grid {
-      grid-template-columns: 1fr;
+  .label {
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .score {
+    font: 400 52px/1 var(--font-display);
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+
+  @media (max-width: 860px) {
+    .head { margin-bottom: 32px; }
+    .grid { grid-template-columns: 1fr; }
+
+    .feature {
+      display: grid;
+      grid-template-columns: 42% 1fr;
+      grid-template-rows: auto 1fr;
+      padding-bottom: 12px;
     }
+
+    .feature .h3 { margin-top: 16px; }
+    .motif { grid-row: 1 / -1; }
+  }
+
+  @media (max-width: 640px) {
+    .feature {
+      display: block;
+      padding-bottom: 24px;
+    }
+
+    .motif { min-height: 134px; }
   }
 </style>
