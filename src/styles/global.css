@@ -339,11 +339,6 @@ html:not(.js) .ra .ph {
   color: var(--on-green);
 }
 
-/* Intro is hidden before first paint on deep links (e.g. /#faq). */
-.skip-intro [data-intro] {
-  display: none;
-}
-
 /* ─── Brand mark ───
    The caduceus is a mask filled with currentColor, so mark and wordmark are
    always one colour. */

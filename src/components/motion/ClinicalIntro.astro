@@ -1,0 +1,201 @@
+---
+import RaWords from "./RaWords.astro";
+import { plainReadAlong } from "../../lib/readAlong";
+
+const lines = [
+  "Patient reports numbness",
+  "in both feet. A1C 8.8%.",
+  "[[Type 2 diabetes|diabetes]] with",
+  "[[polyneuropathy.|neuropathy]]",
+];
+---
+
+<button class="intro" type="button">Skip intro →</button>
+<figure class="sample">
+  <figcaption class="meta">
+    <span>Sample note</span>
+    <button type="button" class="replay" aria-label="Replay sample note analysis">
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M2 2v4h4M2.5 6a5.8 5.8 0 1 1 .6 5" />
+      </svg>
+      Replay
+    </button>
+  </figcaption>
+  <p class="sr-only">{plainReadAlong(lines.join(" "))}</p>
+  <div class="paper" aria-hidden="true">
+    <p class="note">
+      {lines.map((line) => <span class="line"><RaWords text={line} /></span>)}
+    </p>
+  </div>
+  <div class="result">
+    <span>Suggested code</span>
+    <span class="mono">E11.42</span>
+    <span class="tag green">HCC 37</span>
+  </div>
+</figure>
+
+<script>
+  import { setupClinicalIntro } from "../../lib/clinicalIntro";
+  setupClinicalIntro(document.querySelector<HTMLElement>(".hero")!);
+</script>
+
+<style>
+  .sample {
+    margin: 0;
+    min-width: 0;
+    color: var(--ink);
+  }
+
+  .meta, .result, .replay {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+
+  .meta {
+    justify-content: space-between;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line-strong);
+    color: var(--green-lift);
+    font-weight: 500;
+  }
+
+  .meta span::before {
+    content: "";
+    display: inline-block;
+    vertical-align: 0.12em;
+    margin-right: 9px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--green-lift);
+  }
+
+  .replay, .intro { display: none; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .replay {
+      display: inline-flex;
+      padding: 5px 0 5px 8px;
+      gap: 6px;
+      font-size: 13px;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+    }
+
+    .replay:hover { color: var(--green-lift); }
+  }
+
+  .result {
+    padding-top: 20px;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .result .mono {
+    margin-left: auto;
+    font-size: 18px;
+    color: var(--ink);
+  }
+
+  .paper {
+    container-type: inline-size;
+    margin-block: 32px;
+  }
+
+  .note {
+    margin: 0;
+    font: 400 8.9cqi/1.14 var(--font-display);
+    font-variation-settings: "opsz" 72;
+    letter-spacing: -0.035em;
+    font-variant-ligatures: none;
+  }
+
+  .line { display: block; }
+  .note :global(.w) { white-space: nowrap; }
+
+  .note :global(.ph) {
+    color: var(--green);
+    background: linear-gradient(currentColor, currentColor) left 96% / 100% 0.028em no-repeat;
+  }
+
+  :global(.intro-playing) .intro {
+    position: fixed;
+    z-index: 60;
+    inset: 0;
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+    border: 0;
+    padding: 28px var(--gutter);
+    background: var(--bg);
+    color: var(--ink-2);
+    cursor: pointer;
+    font-size: 13px;
+  }
+
+  :global(.intro-playing) .paper {
+    position: fixed;
+    pointer-events: none;
+    z-index: 61;
+    width: min(calc(100% - 2 * var(--gutter)), 1104px, 165svh);
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+  }
+
+  :global(.intro-playing) .note :global(.c:not(.read)),
+  .reading .note :global(.c:not(.read)) {
+    visibility: hidden;
+  }
+
+  .reading .note :global(.read) { animation: settle 140ms ease-out; }
+
+  @keyframes settle {
+    from { color: var(--green-lift); }
+  }
+
+  :global(.intro-playing) .note :global(.ph),
+  .reading .note :global(.ph) { background-size: 0% 0.028em; }
+
+  .reading .note :global(.ph.hit) {
+    background-size: 100% 0.028em;
+    transition: background-size 360ms var(--ease);
+  }
+
+  /* The original glyph holds its space while the reading edge decodes it. */
+  .reading .note :global(.c[data-glyph]) {
+    position: relative;
+  }
+
+  .note :global(.c[data-glyph])::after {
+    content: attr(data-glyph);
+    position: absolute;
+    visibility: visible;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font: 500 0.53em/1 var(--font-mono);
+    color: var(--green-lift);
+  }
+
+  .reading .result { opacity: 0; transition: none; }
+  .result { transition: opacity 350ms ease; }
+  :global(.go) .meta { animation: appear 500ms var(--ease) 560ms backwards; }
+  :global(.go) .result { animation: appear 500ms var(--ease) 760ms backwards; }
+
+  @keyframes appear {
+    from { opacity: 0; transform: translateY(6px); }
+  }
+
+  @media (max-width: 760px) {
+    .sample { width: min(100%, 450px); margin-inline: auto; }
+    .paper { margin-block: 20px; }
+    .meta { padding-bottom: 8px; }
+    .result { padding-top: 12px; }
+  }
+</style>
